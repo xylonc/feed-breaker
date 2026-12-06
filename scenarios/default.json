@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "start_date": "2026-10-01",
+  "end_date": "2027-02-14",
+
+  "partners": {
+    "A": {"n_merchants": 150, "type_mix": {"hawker": 0.5, "cafe": 0.3, "retail": 0.2}},
+    "B": {"n_merchants": 100, "type_mix": {"hawker": 0.3, "cafe": 0.4, "retail": 0.3}},
+    "C": {"n_merchants": 50,  "type_mix": {"hawker": 0.2, "cafe": 0.3, "retail": 0.5}}
+  },
+
+  "world_events": {
+    "rain_days": {"count": 8, "multiplier": 0.8},
+    "holidays": [
+      {"name": "cny_eve", "dates": ["2027-02-05"],
+       "by_type": {"hawker": {"closed_prob": 0.1, "multiplier": 1.2},
+                   "cafe":   {"closed_prob": 0.0, "multiplier": 0.9},
+                   "retail": {"closed_prob": 0.0, "multiplier": 1.4}}},
+      {"name": "cny", "dates": ["2027-02-06", "2027-02-07", "2027-02-08"],
+       "by_type": {"hawker": {"closed_prob": 0.8, "multiplier": 1.0},
+                   "cafe":   {"closed_prob": 0.3, "multiplier": 0.6},
+                   "retail": {"closed_prob": 0.2, "multiplier": 0.7}}}
+    ],
+    "declines": {"count": 6, "start_date": "2027-01-01", "final_multiplier": 0.3},
+    "closures": {"count": 2, "earliest": "2027-01-10"}
+  },
+
+  "feed_faults": [
+    {"id": "F1", "type": "full_outage",    "partner": "A", "dates": ["2026-12-08", "2026-12-09"]},
+    {"id": "F2", "type": "partial_outage", "partner": "B", "method": "qr", "dates": ["2026-12-15"]},
+    {"id": "F3", "type": "late",           "partner": "A", "dates": ["2027-01-05"], "delay_hours": 30},
+    {"id": "F4", "type": "duplicates",     "partner": "C", "dates": ["2027-01-12"], "rate": 0.10}
+  ]
+}
